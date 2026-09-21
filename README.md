@@ -42,7 +42,7 @@ $$
 The procedure terminates when either
 
 $$
-k\geq \min\{n-1,T_{\rm end}\},
+k\geq \min (n-1,T_{\rm end}),
 $$
 
 or the matrix $\mathbf{M}$ determines a single cluster containing all vertices.
@@ -152,7 +152,7 @@ $$
 The algorithm stops after at most
 
 $$
-\min\{n-1,T_{\rm end}\}
+\min(n-1,T_{\rm end})
 $$
 
 iterations unless all vertices have already been identified as belonging to the same cluster.
@@ -183,4 +183,4 @@ This makes the Warshall procedure independent of the particular implementation u
 
 ## References
 
-[1] M. H. Trinh and H.-S. Ahn, *Warshall algorithms for matrix-weighted graphs*, arXiv preprint arXiv:2510.18260, 2026. <https://arxiv.org/abs/2510.18260>
+[1] M. H. Trinh and H.-S. Ahn, *Warshall algorithm for matrix-weighted graphs*, arXiv preprint arXiv:2510.18260, 2026. <https://arxiv.org/abs/2510.18260>
