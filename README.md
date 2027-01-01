@@ -53,7 +53,7 @@ The final partition is obtained using `findPartition`. The detailed
 
 ```text
 Algorithm: Warshall Algorithm
-
+/*
 Input:
     Matrix-weighted graph G = (V, E, W)
     Matrix-weighted adjacency matrix A
@@ -61,7 +61,7 @@ Input:
 
 Output:
     A partition C_G of V into clusters
-
+*/
 1.  k ← 0
 2.  M ← I_(dn)
 3.  A_k ← D(A)
@@ -79,14 +79,14 @@ The algorithm calls the function findPartition procedure to create a partition o
 
 ```text
 Function: findPartition
-
+/*
 Input: 
 - Matrix M \in \mathbb{R}^(nd x nd)
 - Positive integers n and d
 
 Output: A partition \mathcal{C}_G of {v_1,\ldots,v_n}
-
-Step 1: Construct the adjacency matrix
+*/
+// Step 1: Construct the adjacency matrix
 
 1. K = [K_(ij)] ← \Theta_n
 2. i ← 1
@@ -100,10 +100,10 @@ Step 1: Construct the adjacency matrix
 10.   i ← i+1
 11. until i > n
 
-Step 2: Compute the transitive closure:
+// Step 2: Compute the transitive closure:
 12. K ← I_n + K + ... + K^(n-1)
 
-Step 3: Determine the partition
+// Step 3: Determine the partition
 
 14. initialize the label vector: [c_1,...,c_n] ← [1,2,...,n]
 
