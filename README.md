@@ -81,55 +81,56 @@ The algorithm calls the function findPartition procedure to create a partition o
 Function: findPartition
 
 Input: 
-- Matrix ```latex M \in \mathbb{R}^{nd \times nd} ```
+- Matrix M \in \mathbb{R}^(nd x nd)
 - Positive integers n and d
 
 Output: A partition \mathcal{C}_G of {v_1,\ldots,v_n}
 
 Step 1: Construct the adjacency matrix
 
-1. Initialize K = [K_{ij}] <- \Theta_n.
-2. Set i <- 1.
-3. **Repeat:**
-   - Set j <- 1.
-   - **Repeat:**
-     - If M_{ij} == I_d, then set K_{ij} <- 1.
-     - Set j <- j+1.
-   - **Until** j > n.
-   - Set i <- i+1.
-4. **Until** i > n.
+1. K = [K_(ij)] ← \Theta_n
+2. i ← 1
+3. repeat
+      j ← 1
+      repeat
+          if M_(ij) = I_d:
+              K_(ij) ← 1
+          j ← j + 1
+      until j > n
+      i ← i+1
+4. until i > n
 
 5. Compute the transitive closure:
-   K <- I_n + K + ... + K^{n-1}.
+   K ← I_n + K + ... + K^(n-1)
 
 Step 2: Identify the connected components
 
-6. Initialize the label vector:
-   [c_1,...,c_n] <- [1,2,...,n].
+6. initialize the label vector:
+   [c_1,...,c_n] ← [1,2,...,n]
 
-7. Initialize the partition:
-   \mathcal{C}_G <- \emptyset.
+7. initialize the partition:
+    C_G ← \emptyset
+    i <- 1
+8. repeat
+        if c_i = i:
+            C_(c_i) ← {v_i}
+            clt ← {v_i}
+        else:
+            continue to the next iteration
+        j <- i+1.
+        repeat
+            if c_j = j and K_(ij) > 0:
+                clt ← clt \cup {v_j}
+                c_j ← c_i
+            j ← j+1.
+        until j > n
+        C_(c_i) ← {clt}.
+        C_G ← C_G \cup {C_(c_i)}.
+        i ← i+1.
+9. until i > n.
 
-8. Set i <- 1.
-9. **Repeat:**
-   - If c_i == i, then:
-     - Initialize \mathcal{C}_{c_i} <- {v_i}.
-     - Initialize \mathrm{clt} <- {v_i}.
-   - Otherwise, continue to the next iteration.
-   - Set j <- i+1.
-   - **Repeat:**
-     - If c_j == j and K_{ij} > 0, then:
-       - Update \mathrm{clt} <- \mathrm{clt} \cup \{v_j\}.
-       - Set c_j <- c_i.
-     - Set j <- j+1.
-   - **Until** j > n.
-   - Update \mathcal{C}_{c_i} <- \mathrm{clt}.
-   - Update:
-     \mathcal{C}_G <- \mathcal{C}_G \cup {\mathcal{C}_{c_i}}.
-   - Set i <- i+1.
-10. **Until** i > n.
+10. return C_G.
 
-11. **Return** \mathcal{C}_G.
 ```
 
 ### Mathematical Form
