@@ -91,45 +91,43 @@ Step 1: Construct the adjacency matrix
 1. K = [K_(ij)] ← \Theta_n
 2. i ← 1
 3. repeat
-      j ← 1
-      repeat
-          if M_(ij) = I_d:
-              K_(ij) ← 1
-          j ← j + 1
-      until j > n
-      i ← i+1
-4. until i > n
+4.    j ← 1
+5.    repeat
+6.        if M_(ij) = I_d:
+7.            K_(ij) ← 1
+8.        j ← j + 1
+9.    until j > n
+10.   i ← i+1
+11. until i > n
 
-5. Compute the transitive closure:
-   K ← I_n + K + ... + K^(n-1)
+Step 2: Compute the transitive closure:
+12. K ← I_n + K + ... + K^(n-1)
 
-Step 2: Identify the connected components
+Step 3: Determine the partition
 
-6. initialize the label vector:
-   [c_1,...,c_n] ← [1,2,...,n]
+14. initialize the label vector: [c_1,...,c_n] ← [1,2,...,n]
 
-7. initialize the partition:
+15. initialize the partition: 
     C_G ← \emptyset
     i <- 1
-8. repeat
-        if c_i = i:
-            C_(c_i) ← {v_i}
-            clt ← {v_i}
-        else:
-            continue to the next iteration
-        j <- i+1.
-        repeat
-            if c_j = j and K_(ij) > 0:
-                clt ← clt \cup {v_j}
-                c_j ← c_i
-            j ← j+1.
-        until j > n
-        C_(c_i) ← {clt}.
-        C_G ← C_G \cup {C_(c_i)}.
-        i ← i+1.
-9. until i > n.
-
-10. return C_G.
+16. repeat
+17.     if c_i = i:
+18.         C_(c_i) ← {v_i}
+19.         clt ← {v_i}
+20.     else:
+21.          continue to the next iteration
+22.     j <- i+1
+23.     repeat
+24.          if c_j = j and K_(ij) > 0:
+25.             clt ← clt \cup {v_j}
+26.             c_j ← c_i
+27.         j ← j+1
+28.     until j > n
+29.     C_(c_i) ← {clt}
+30.     C_G ← C_G \cup {C_(c_i)}
+31.     i ← i+1
+32. until i > n
+33. return C_G
 
 ```
 
