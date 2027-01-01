@@ -105,29 +105,29 @@ Output: A partition \mathcal{C}_G of {v_1,\ldots,v_n}
 
 // Step 3: Determine the partition
 
-14. initialize the label vector: [c_1,...,c_n] ← [1,2,...,n]
-
-15. initialize the partition: 
-    C_G ← \emptyset
-    i <- 1
-16. repeat
-17.     if c_i = i:
-18.         C_(c_i) ← {v_i}
-19.         clt ← {v_i}
-20.     else:
-21.          continue to the next iteration
-22.     j <- i+1
-23.     repeat
-24.          if c_j = j and K_(ij) > 0:
-25.             clt ← clt \cup {v_j}
-26.             c_j ← c_i
-27.         j ← j+1
-28.     until j > n
-29.     C_(c_i) ← {clt}
-30.     C_G ← C_G \cup {C_(c_i)}
-31.     i ← i+1
-32. until i > n
-33. return C_G
+// Initialize the label vector: 
+14. [c_1,...,c_n] ← [1,2,...,n]
+// Initialize the partition: 
+15. C_G ← \emptyset
+16. i <- 1
+17. repeat
+18.     if c_i = i:
+19.         C_(c_i) ← {v_i}
+20.         clt ← {v_i}
+21.     else:
+22.          continue to the next iteration
+23.     j <- i+1
+24.     repeat
+25.          if c_j = j and K_(ij) > 0:
+26.             clt ← clt \cup {v_j}
+27.             c_j ← c_i
+28.         j ← j+1
+29.     until j > n
+30.     C_(c_i) ← {clt}
+31.     C_G ← C_G \cup {C_(c_i)}
+32.     i ← i+1
+33. until i > n
+34. return C_G
 
 ```
 
