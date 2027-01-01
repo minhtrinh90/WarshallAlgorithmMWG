@@ -70,54 +70,68 @@ Output:
 5.      M ← D(M ∨ A_k)
 6.      A_k ← D(A_k ∧ A)
 7.      k ← k + 1
-8.  until k ≥ min{n − 1, T_end}
-       OR {V} = findPartition(M, n, d)
+8.  until k ≥ min{n − 1, T_end} or {V} = findPartition(M, n, d)
 
 9.  return findPartition(M, n, d)
 ```
 
-The algorithm calls the findPartition procedure to create a partition of the graph based on the present matrix $M$.
+The algorithm calls the function findPartition procedure to create a partition of the graph based on the present matrix $M$.
 
-### `findPartition`
-
+### Pseudocode
 ```text
-Procedure: findPartition
+Function: findPartition
 
-Input:
-    M ∈ R^(nd × nd), n, d
+Input: 
+- Matrix ```latex M \in \mathbb{R}^{nd \times nd} ```
+- Positive integers n and d
 
-Output:
-    Partition C_G of {v_1, ..., v_n}
+Output: A partition \mathcal{C}_G of {v_1,\ldots,v_n}
 
-1.  [c_1, ..., c_n] ← [1, ..., n]
-2.  C_G ← {{v_1}}
-3.  i ← 1
+Step 1: Construct the adjacency matrix
 
-4.  repeat
-5.      if c_i = i then
-6.          clt ← {v_i}
-7.      else
-8.          clt ← C_(c_i)
-9.      end if
+1. Initialize K = [K_{ij}] <- \Theta_n.
+2. Set i <- 1.
+3. **Repeat:**
+   - Set j <- 1.
+   - **Repeat:**
+     - If M_{ij} == I_d, then set K_{ij} <- 1.
+     - Set j <- j+1.
+   - **Until** j > n.
+   - Set i <- i+1.
+4. **Until** i > n.
 
-10.     j ← i + 1
-11.     repeat
-12.         if c_j = j AND [M]_(ij) = I_d then
-13.             clt ← clt ∪ {v_j}
-14.             c_j ← c_i
-15.         end if
-16.         j ← j + 1
-17.     until j > n
+5. Compute the transitive closure:
+   K <- I_n + K + ... + K^{n-1}.
 
-18.     C_(c_i) ← clt
-19.     C_G ← C_G ∪ {C_(c_i)}
-20.     i ← i + 1
+Step 2: Identify the connected components
 
-21. until i > n
+6. Initialize the label vector:
+   [c_1,...,c_n] <- [1,2,...,n].
 
-22. return C_G
+7. Initialize the partition:
+   \mathcal{C}_G <- \emptyset.
+
+8. Set i <- 1.
+9. **Repeat:**
+   - If c_i == i, then:
+     - Initialize \mathcal{C}_{c_i} <- {v_i}.
+     - Initialize \mathrm{clt} <- {v_i}.
+   - Otherwise, continue to the next iteration.
+   - Set j <- i+1.
+   - **Repeat:**
+     - If c_j == j and K_{ij} > 0, then:
+       - Update \mathrm{clt} <- \mathrm{clt} \cup \{v_j\}.
+       - Set c_j <- c_i.
+     - Set j <- j+1.
+   - **Until** j > n.
+   - Update \mathcal{C}_{c_i} <- \mathrm{clt}.
+   - Update:
+     \mathcal{C}_G <- \mathcal{C}_G \cup {\mathcal{C}_{c_i}}.
+   - Set i <- i+1.
+10. **Until** i > n.
+
+11. **Return** \mathcal{C}_G.
 ```
-
 
 ### Mathematical Form
 
