@@ -77,7 +77,6 @@ Output:
 
 The algorithm calls the function findPartition procedure to create a partition of the graph based on the present matrix $M$.
 
-### Pseudocode
 ```text
 Function: findPartition
 
